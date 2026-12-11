@@ -1,20 +1,27 @@
-
+﻿
 import { createMcpHandler } from "agents/mcp/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { registerNotesTools } from "./notes";
+import { registerNotesResources } from "./resources";
+import { registerNotesPrompts } from "./prompts";
 
-function buildServer(): McpServer {
+function buildServer(onResourcesChanged: () => void): McpServer {
   const server = new McpServer({
-    name: "learn-mcp-step-02",
+    name: "learn-mcp-step-03",
     version: "0.1.0",
   });
 
-  registerNotesTools(server);
+  registerNotesTools(server, onResourcesChanged);
+  registerNotesResources(server);
+  registerNotesPrompts(server);
 
   return server;
 }
 
-const handler = createMcpHandler(() => buildServer());
+let onResourcesChanged: () => void = () => {};
+
+const handler = createMcpHandler(() => buildServer(onResourcesChanged));
+onResourcesChanged = () => handler.notify.resourcesChanged();
 
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext) {

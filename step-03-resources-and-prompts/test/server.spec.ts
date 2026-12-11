@@ -7,6 +7,7 @@ const createdIds = new Set<string>();
 
 interface RpcResponse {
   result?: {
+    [key: string]: unknown;
     structuredContent?: Record<string, unknown>;
     isError?: boolean;
   };
@@ -15,9 +16,9 @@ interface RpcResponse {
   };
 }
 
-async function callTool(
-  name: string,
-  args: Record<string, unknown>,
+async function callMcp(
+  method: string,
+  params: Record<string, unknown> = {},
 ): Promise<RpcResponse> {
   const response = await SELF.fetch("https://example.com/mcp", {
     method: "POST",
@@ -28,8 +29,8 @@ async function callTool(
     body: JSON.stringify({
       jsonrpc: "2.0",
       id: 1,
-      method: "tools/call",
-      params: { name, arguments: args },
+      method,
+      params,
     }),
   });
 
@@ -43,6 +44,16 @@ async function callTool(
   return JSON.parse(
     dataLine ? dataLine.slice(5).trim() : body,
   ) as RpcResponse;
+}
+
+async function callTool(
+  name: string,
+  args: Record<string, unknown>,
+): Promise<RpcResponse> {
+  return callMcp("tools/call", {
+    name,
+    arguments: args,
+  });
 }
 
 async function createTestNote(title: string, body: string) {
@@ -151,5 +162,103 @@ describe("Notes MCP tools", () => {
     const ids = results.map((note) => note.id);
 
     expect(new Set(ids).size).toBe(20);
+  });
+});
+
+describe("Notes MCP resources", () => {
+  it("lists saved notes as resources", async () => {
+    const note = await createTestNote(
+      "Resource list test",
+      "Resource body",
+    );
+
+    const response = await callMcp("resources/list");
+
+    const resources = response.result?.resources as
+      | Array<{ uri: string; name?: string }>
+      | undefined;
+
+    expect(resources).toBeDefined();
+    expect(
+      resources?.some((resource) => resource.uri === `note://${note.id}`),
+    ).toBe(true);
+  });
+
+  it("reads an existing note resource", async () => {
+    const note = await createTestNote(
+      "Resource read test",
+      "This is the resource body.",
+    );
+
+    const response = await callMcp("resources/read", {
+      uri: `note://${note.id}`,
+    });
+
+    const contents = response.result?.contents as
+      | Array<{ uri: string; text?: string }>
+      | undefined;
+
+    expect(contents).toBeDefined();
+    expect(contents?.[0]?.uri).toBe(`note://${note.id}`);
+    expect(contents?.[0]?.text).toContain("Resource read test");
+    expect(contents?.[0]?.text).toContain("This is the resource body.");
+  });
+
+  it("returns an error for a missing note resource", async () => {
+    const missingId = crypto.randomUUID();
+
+    const response = await callMcp("resources/read", {
+      uri: `note://${missingId}`,
+    });
+
+    expect(
+      response.error !== undefined || response.result?.isError === true,
+    ).toBe(true);
+  });
+});
+
+describe("Notes MCP prompts", () => {
+  it("lists the summarize_notes prompt", async () => {
+    const response = await callMcp("prompts/list");
+
+    const prompts = response.result?.prompts as
+      | Array<{ name: string }>
+      | undefined;
+
+    expect(prompts).toBeDefined();
+    expect(
+      prompts?.some((prompt) => prompt.name === "summarize_notes"),
+    ).toBe(true);
+  });
+
+  it("gets summarize_notes without a tag", async () => {
+    const response = await callMcp("prompts/get", {
+      name: "summarize_notes",
+    });
+
+    const messages = response.result?.messages as
+      | Array<{ content?: { text?: string } }>
+      | undefined;
+
+    expect(messages).toBeDefined();
+    expect(messages?.[0]?.content?.text).toContain(
+      "Summarize all available saved notes.",
+    );
+  });
+
+  it("gets summarize_notes with an optional tag", async () => {
+    const response = await callMcp("prompts/get", {
+      name: "summarize_notes",
+      arguments: {
+        tag: "work",
+      },
+    });
+
+    const messages = response.result?.messages as
+      | Array<{ content?: { text?: string } }>
+      | undefined;
+
+    expect(messages).toBeDefined();
+    expect(messages?.[0]?.content?.text).toContain("work");
   });
 });

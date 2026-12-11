@@ -1,5 +1,4 @@
-
-{
+﻿{
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],
@@ -11,6 +10,6 @@
     "skipLibCheck": true,
     "types": ["./worker-configuration.d.ts", "node"]
   },
-  "include": ["src", "vitest.config.ts"],
+  "include": ["src", "vite.config.ts", "cloudflare.config.ts", "vitest.config.ts", ".cloudflare/types"],
   "exclude": ["test"]
 }

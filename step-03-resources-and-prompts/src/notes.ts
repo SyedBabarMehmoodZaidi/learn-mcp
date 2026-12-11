@@ -1,4 +1,4 @@
-
+﻿
 import { env } from "cloudflare:workers";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
@@ -38,7 +38,7 @@ function successResult<T>(data: T, message: string) {
   };
 }
 
-export function registerNotesTools(server: McpServer): void {
+export function registerNotesTools(server: McpServer, onResourcesChanged: () => void = () => {}): void {
   // 1. List notes
   server.registerTool(
     "list_notes",
@@ -180,6 +180,8 @@ export function registerNotesTools(server: McpServer): void {
           JSON.stringify(note),
         );
 
+        onResourcesChanged();
+
         return successResult(
           note,
           `Note created successfully: ${note.title}. ID: ${note.id}`,
@@ -226,6 +228,8 @@ export function registerNotesTools(server: McpServer): void {
 
         await env.NOTES.delete(key);
 
+        onResourcesChanged();
+
         const output = {
           id,
           deleted: true,
@@ -244,3 +248,4 @@ export function registerNotesTools(server: McpServer): void {
     },
   );
 }
+
