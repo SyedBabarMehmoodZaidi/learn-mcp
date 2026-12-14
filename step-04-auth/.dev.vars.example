@@ -1,0 +1,3 @@
+# Local development secrets (copy to .dev.vars and replace placeholders)
+BETTER_AUTH_SECRET="replace-with-a-cryptographically-random-32-byte-secret"
+BETTER_AUTH_URL="http://localhost:5173"
