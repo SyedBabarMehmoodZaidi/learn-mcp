@@ -12,3 +12,10 @@
 - **What I learned:** Hybrid multi-tenancy, PostgreSQL RLS, dedicated enterprise databases, D1 tenant routing, and tenant-scoped KV caching.
 - **What was hard:** Configuring Neon branches, Hyperdrive bindings, production secrets, and deployment.
 - **What I will learn next:** Authenticated multi-tenant workflows with Claude and ChatGPT.
+
+## Client Verification
+
+- **Claude:** Connected successfully using OAuth; all 12 tools discovered; list_my_companies and get_company_settings passed.
+- **ChatGPT:** Connected successfully; all 12 tools discovered; list_my_companies and get_company_settings passed.
+- **Safety:** Only read-only tools were called during verification; no records were modified.
+- **Evidence:** claude.png and chatgpt.png are saved in this directory.
