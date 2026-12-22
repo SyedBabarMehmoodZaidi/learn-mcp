@@ -1,0 +1,9 @@
+# Local development secrets (copy to .dev.vars and replace placeholders)
+BETTER_AUTH_SECRET="replace-with-a-cryptographically-random-32-byte-secret"
+BETTER_AUTH_URL="http://localhost:5173"
+# Shared Neon branch connection strings
+HYPERDRIVE_LOCAL_URL="postgresql://stockroom_app:PASSWORD@SHARED_HOST/neondb?sslmode=require"
+DATABASE_URL="postgresql://OWNER_USER:PASSWORD@SHARED_HOST/neondb?sslmode=require"
+# Dedicated enterprise Neon branch connection strings
+HYPERDRIVE_ENTERPRISE_LOCAL_URL="postgresql://stockroom_app:PASSWORD@ENTERPRISE_HOST/neondb?sslmode=require"
+ENTERPRISE_DATABASE_URL="postgresql://OWNER_USER:PASSWORD@ENTERPRISE_HOST/neondb?sslmode=require"
