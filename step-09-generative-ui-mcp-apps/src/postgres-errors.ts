@@ -1,0 +1,1 @@
+﻿export function sanitizePostgresErrorMessage(err: unknown): string { const message = err instanceof Error ? err.message : typeof err === "string" ? err : "Unknown PostgreSQL error"; return message.replace(/postgres(?:ql)?:\/\/\S+/gi, "[REDACTED_DATABASE_URL]"); }
