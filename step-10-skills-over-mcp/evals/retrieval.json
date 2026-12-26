@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a1",
+    "companyKey": "company-a",
+    "question": "What is the maximum discount a standard sales rep can offer without approval?",
+    "expect": { "documentId": "discounts", "line": 2 }
+  },
+  {
+    "id": "a2",
+    "companyKey": "company-a",
+    "question": "Who must approve a discount quote above the standard limit?",
+    "expect": { "documentId": "discounts", "line": 3 }
+  },
+  {
+    "id": "a3",
+    "companyKey": "company-a",
+    "question": "What is the restocking fee and return window for opened items?",
+    "expect": { "documentId": "returns", "line": 3 }
+  },
+  {
+    "id": "a4",
+    "companyKey": "company-a",
+    "question": "Can we return opened cold-chain medical storage products?",
+    "expect": { "documentId": "returns", "line": 5 }
+  },
+  {
+    "id": "a5",
+    "companyKey": "company-a",
+    "question": "What are the invoice payment terms and Net days for approved accounts?",
+    "expect": { "documentId": "credit", "line": 2 }
+  },
+  {
+    "id": "a6",
+    "companyKey": "company-a",
+    "question": "What is the recipe for baking chocolate sourdough croissants at home?",
+    "expect": "abstain"
+  },
+  {
+    "id": "b1",
+    "companyKey": "company-b",
+    "question": "How high can a rep go on a discount before needing manager sign-off?",
+    "expect": { "documentId": "discounts", "line": 2 }
+  },
+  {
+    "id": "b2",
+    "companyKey": "company-b",
+    "question": "Do new customer onboarding orders get an introductory promotional discount?",
+    "expect": { "documentId": "discounts", "line": 5 }
+  },
+  {
+    "id": "b3",
+    "companyKey": "company-b",
+    "question": "How many days do customers have to return unopened products with an RMA?",
+    "expect": { "documentId": "returns", "line": 2 }
+  },
+  {
+    "id": "b4",
+    "companyKey": "company-b",
+    "question": "Are defective hardware units under warranty eligible for express replacement?",
+    "expect": { "documentId": "returns", "line": 4 }
+  },
+  {
+    "id": "b5",
+    "companyKey": "company-b",
+    "question": "What monthly late fee applies to invoices unpaid beyond Net 45?",
+    "expect": { "documentId": "credit", "line": 3 }
+  },
+  {
+    "id": "b6",
+    "companyKey": "company-b",
+    "question": "Which Premier League football stadium has the tallest roof?",
+    "expect": "abstain"
+  }
+]
