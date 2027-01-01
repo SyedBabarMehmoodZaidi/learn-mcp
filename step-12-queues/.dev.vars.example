@@ -1,0 +1,15 @@
+# Local development secrets (copy to .dev.vars and replace placeholders)
+BETTER_AUTH_SECRET="replace-with-a-cryptographically-random-32-byte-secret"
+BETTER_AUTH_URL="http://localhost:5173"
+# Shared Neon branch connection strings
+HYPERDRIVE_LOCAL_URL="postgresql://stockroom_app:PASSWORD@SHARED_HOST/neondb?sslmode=require"
+DATABASE_URL="postgresql://OWNER_USER:PASSWORD@SHARED_HOST/neondb?sslmode=require"
+# Dedicated enterprise Neon branch connection strings
+HYPERDRIVE_ENTERPRISE_LOCAL_URL="postgresql://stockroom_app:PASSWORD@ENTERPRISE_HOST/neondb?sslmode=require"
+ENTERPRISE_DATABASE_URL="postgresql://OWNER_USER:PASSWORD@ENTERPRISE_HOST/neondb?sslmode=require"
+# Workers AI REST token for local CLI scripts (db/embed.ts, evals/run-retrieval.ts)
+# Named WORKERS_AI_API_TOKEN (NOT CLOUDFLARE_API_TOKEN) so cf does not reuse it for deploys.
+WORKERS_AI_ACCOUNT_ID="replace-with-your-cloudflare-account-id"
+WORKERS_AI_API_TOKEN="replace-with-a-workers-ai-read-token"
+# Set to "deterministic" to run embeddings locally without network access
+EMBEDDER_MODE="deterministic"
